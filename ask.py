@@ -30,7 +30,8 @@ Notes:
 - seed: pre-tournament ranking within an event. 1 = top seed; lower number = stronger expected player.
 - placement: final result. Lower is better (1 = winner). Ties are normal (two 5ths, two 7ths, four 9ths...). Some placements are NULL; exclude them with placement IS NOT NULL when using placement.
 - An upset is when a player places better than their seed predicts (placement < seed) or worse (placement > seed).
-- gamer_tag is the player's current tag. Different players can share a tag, so identify players by player_id (GROUP BY player_id) and show a tag with MAX(gamer_tag).
+- gamer_tag is the player's current tag. Different players can share a tag, so identify players by player_id (GROUP BY player_id). Only include a tag if the question asks for it, using MAX(gamer_tag).
+- All rows are already inside the data's time window. Do not add date filters unless the question asks for a specific date range.
 
 Rules:
 - Return exactly one SQL SELECT statement. No explanation, no markdown.
@@ -100,17 +101,18 @@ def run_sql(sql):
 
 
 def ask(question):
-    """Full flow with one retry. Returns (sql, cols, rows); raises if the retry also fails."""
+    """Full flow with one retry. Returns (sql, model, cols, rows); raises if the retry also fails."""
     sql, model = generate_sql(question)
     try:
         sql = validate_sql(sql)
         return (sql, model, *run_sql(sql))
     except Exception as e:
-        sql = generate_sql(question, bad_sql=sql, error=str(e))
+        sql, model = generate_sql(question, bad_sql=sql, error=str(e))
         sql = validate_sql(sql)
         return (sql, model, *run_sql(sql))
     
 if __name__ == "__main__":
+    print(ask.__doc__)
     for bad in ["DROP TABLE events", "SELECT 1; DROP TABLE events", "SELECT * FROM secrets"]:
         try:
             validate_sql(bad)
