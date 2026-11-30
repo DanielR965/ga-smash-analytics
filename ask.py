@@ -89,7 +89,7 @@ def validate_sql(sql):
 
 def run_sql(sql):
     """Run on a READ-ONLY connection and cap the rows returned."""
-    con = duckdb.connect(DB_PATH, read_only=True)
+    con = duckdb.connect(DB_PATH, read_only=True, config={"enable_external_access": False})
     try:
         cur = con.execute(sql)
         cols = [d[0] for d in cur.description]

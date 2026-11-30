@@ -5,3 +5,5 @@ data/
 cache/
 cache_backup/
 *.duckdb
+!ga_smash.duckdb
+.pytest_cache/
