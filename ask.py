@@ -9,7 +9,7 @@ load_dotenv()
 client = genai.Client(http_options=types.HttpOptions(timeout=60_000))  # reads GEMINI_API_KEY from the environment
 
 #Tried in order; if one errors or times out (503/504 on the free tier), use the next.
-MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 MODEL = MODELS[0]  # evals.py prints this in the score line
 DB_PATH = "ga_smash.duckdb"
 ALLOWED_TABLES = {"tournaments", "events", "entrants"}
